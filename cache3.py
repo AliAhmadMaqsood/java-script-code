@@ -1,15 +1,30 @@
-                   # Next Practice: Cache Decorator with *args and **kwargs
-                   
-# Task: Create a decorator named cache that stores function results.
+                   # Cache Decorator with *args and **kwargs
+import time
+  
+def cache3(func):
+    cache_value = {}
+    def wrapper(*args, **kwargs):
+        if args in cache_value:
+                    return cache_value[args]
+        args_value = ', '.join(str(arg) for arg in args)
+        kwargs_value = ', '.join(f"{k}={v}" for k, v in kwargs.
+        items())
+        
+        print(f"calling: {func.__name__} with args {args_value} and kwargs {kwargs_value}")
+        result = func(*args, **kwargs)
+        cache_value[args] = result
+        return result
+    
+    
+    return wrapper
 
-                        # Requirements
+@cache3
+def student_info(name,age):
+    time.sleep(2)
+    return f"My name is {name}\n I am {age} year old"
 
-
-# 1. Create a decorator named cache.
-# 2. Create an empty dictionary called cache_value.
-# 3. Create a wrapper function using *args and **kwargs.
-# 4. Check whether the arguments already exist in the cache.
-# 5. If they exist, return the saved result.
-# 6. If they don't exist, call the original function.
-# 7. Save the result in the dictionary.
-# 8. Return the result.
+print(student_info("Ali", 18))
+print(student_info(name="Ali", age=18))
+# print(student_info("Ali", 18))
+# print(student_info("Ahmad", 20))
+# print(student_info("Ahmad", 20))
